@@ -44,8 +44,32 @@ Hard rules:
 - Use React Aria **`onChange`** for inputs/sliders/switches.
 - Prefer **semantic variants** (`primary`, `secondary`, `tertiary`, `danger`,
   `ghost`, `outline`) over raw colors so theming/accessibility hold.
-- Import order in `app/globals.css`: **Tailwind first, then `@heroui/styles`.**
+- Import order in `app/globals.css`: declare `@layer theme, base, components, utilities;`
+  first, then **Tailwind, then `@heroui/styles`,** then the theme under `layer(theme)`.
 - Theme with CSS variables in the `oklch` space (see `get_theme.mjs`).
+
+### Theme & fonts
+
+- The app uses the **Mint** theme (HeroUI Theme Builder export) in
+  `app/themes/mint.css`. It uses the standard HeroUI selectors: light is the
+  default (`:root` / `.light` / `[data-theme="light"]`), dark applies via
+  `.dark` / `[data-theme="dark"]`. Only customized variables are overridden;
+  everything else inherits from HeroUI defaults. Applied on `<html>` in
+  `app/layout.tsx` (`className="light"` + `data-theme="light"`).
+- **One font everywhere: IBM Plex Mono**, loaded via `next/font/google` in
+  `app/layout.tsx` (exposed as `--font-ibm-plex-mono`). The theme sets
+  `--font-sans`; `globals.css` mirrors it to `--font-mono` so both Tailwind
+  utilities resolve to IBM Plex Mono. Use `font-sans` / `font-mono`; never
+  hard-code a `font-family`.
+- The `<body>` carries `bg-background text-foreground font-sans` so HeroUI's
+  theme colors drive the page. Do not re-declare background/foreground in CSS.
+- Dark mode: wired with **`next-themes`** in `app/providers.tsx` using
+  `attribute="data-theme"`, `themes={["light","dark"]}`, `defaultTheme="light"`.
+  It sets `data-theme` on `<html>` at runtime (the Mint selectors match), so
+  `app/layout.tsx` does NOT hard-code `data-theme` and keeps
+  `suppressHydrationWarning`. Toggle via `components/app-shell/ThemeToggle.tsx`
+  (HeroUI `Button`, `onPress`, mounted-guarded to avoid hydration mismatch).
+  Read/set theme with `useTheme()` from `next-themes`. No `<HeroUIProvider>`.
 
 ## Project layout
 

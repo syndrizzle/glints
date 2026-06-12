@@ -23,9 +23,16 @@ export interface AppShellProps {
 }
 
 export function AppShell(_props: AppShellProps) {
-  // <div className="flex h-dvh">
-  //   {sidebar ? <aside className="w-80 shrink-0">{sidebar}</aside> : null}
-  //   <main className="flex-1 overflow-auto">{children}</main>
+  // Header carries the brand + <ThemeToggle /> (components/app-shell/ThemeToggle).
+  // <div className="flex h-dvh flex-col">
+  //   <header className="flex items-center justify-between ...">
+  //     <span>Glints</span>
+  //     <ThemeToggle />
+  //   </header>
+  //   <div className="flex flex-1 overflow-hidden">
+  //     {sidebar ? <aside className="w-80 shrink-0">{sidebar}</aside> : null}
+  //     <main className="flex-1 overflow-auto">{children}</main>
+  //   </div>
   // </div>
   return null;
 }

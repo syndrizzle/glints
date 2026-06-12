@@ -1,27 +1,18 @@
+/* Layer order must be declared before imports so the theme overrides land
+   correctly relative to HeroUI's base/components layers. */
+@layer theme, base, components, utilities;
+
+/* Tailwind first, then HeroUI styles (required order). */
 @import "tailwindcss";
 @import "@heroui/styles";
 
-:root {
-    --background: #ffffff;
-    --foreground: #171717;
-}
+/* Glints Mint theme (light = :root/.light, dark = .dark/[data-theme="dark"]). */
+@import "./themes/mint.css" layer(theme);
 
+/* Single font everywhere: IBM Plex Mono (loaded via next/font in layout.tsx,
+   exposed as --font-ibm-plex-mono). The theme sets --font-sans; mirror it to
+   --font-mono so both Tailwind font utilities resolve to the same font. */
 @theme inline {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --font-sans: var(--font-geist-sans);
-    --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #0a0a0a;
-        --foreground: #ededed;
-    }
-}
-
-body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-ibm-plex-mono);
+  --font-mono: var(--font-ibm-plex-mono);
 }
