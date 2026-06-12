@@ -10,10 +10,14 @@
  * controls, so the gallery (no sidebar) and the tuner (shader sidebar) share
  * the same shell.
  *
- * CONTRACT ONLY.
+ * Header layout is a three-column grid so the brand stays optically centered
+ * regardless of the left/right control widths: GitHub link (left), brand
+ * (center), <ThemeToggle /> (right).
  */
 
 import type { ReactNode } from "react";
+
+import { Header } from "@/components/app-shell/Header";
 
 export interface AppShellProps {
   /** The routed page content (gallery or tuner canvas). */
@@ -22,17 +26,15 @@ export interface AppShellProps {
   sidebar?: ReactNode;
 }
 
-export function AppShell(_props: AppShellProps) {
-  // Header carries the brand + <ThemeToggle /> (components/app-shell/ThemeToggle).
-  // <div className="flex h-dvh flex-col">
-  //   <header className="flex items-center justify-between ...">
-  //     <span>Glints</span>
-  //     <ThemeToggle />
-  //   </header>
-  //   <div className="flex flex-1 overflow-hidden">
-  //     {sidebar ? <aside className="w-80 shrink-0">{sidebar}</aside> : null}
-  //     <main className="flex-1 overflow-auto">{children}</main>
-  //   </div>
-  // </div>
-  return null;
+export function AppShell({ children, sidebar }: AppShellProps) {
+  return (
+    <div className="flex h-dvh flex-col">
+      <Header />
+
+      <div className="flex flex-1 overflow-hidden">
+        {sidebar ? <aside className="w-80 shrink-0">{sidebar}</aside> : null}
+        <main className="flex-1 overflow-auto">{children}</main>
+      </div>
+    </div>
+  );
 }
